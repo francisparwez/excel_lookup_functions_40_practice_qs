@@ -1,0 +1,41 @@
+﻿Question,Lookup Input,Source Sheet,Return Field,Scenario / Notes
+Q1,STAFF114,Employees,Department,Employee ID -> Department
+Q2,STAFF114,Employees,Salary (PKR),Employee ID -> Salary
+Q3,ITM0312,Products,Price (PKR),SKU -> Price
+Q4,BUYER0525,Customers,City,Customer ID -> City
+Q5,ITM0321,Products,Product Name,SKU -> Product Name
+Q6,PO-99999,Orders,Order Date,Deliberately missing ID for not-found handling
+Q7,STAFF108,Salespeople,Name,Salesperson ID -> Name
+Q8,PO-07025,Orders,Order Date,Order ID -> Order Date
+Q9,ITM0305,WarehouseStock,Quantity,Duplicate SKU; first matching warehouse row
+Q10,ITM0330,Products,Price (PKR),Copy-down example
+Q11,LEARN0315,Students,Final Grade,Student ID -> Grade
+Q12,VEND212,Suppliers,Phone,Supplier ID -> Phone
+Q13,Areeba Javed,Employees,Department,Name -> Department
+Q14,BILL-04015,Invoices,Amount (PKR),Invoice -> Amount
+Q15,Sep,MonthlySalesMatrix,Position,Month header position
+Q16,3,MonthlySalesMatrix,September sales,Position -> monthly sales
+Q17,SHIP008010,Deliveries,Status,Tracking number -> status
+Q18,ITM0340,Products,Category,SKU -> Category
+Q19,LOC112,Branches,Manager,Branch code -> manager
+Q20,BUYER0540,Customers,Email,Customer ID -> email
+Q21,STAFF105 / Oct,MonthlySalesMatrix,Intersection,Two-way matrix lookup
+Q22,STAFF105 / Oct,MonthlySalesMatrix,Intersection,Nested XLOOKUP
+Q23,STAFF105 / Oct,EmployeeMonthlySales,Sales (PKR),Two criteria
+Q24,STAFF105 / Oct,EmployeeMonthlySales,Sales (PKR),Two criteria INDEX/MATCH
+Q25,75000,CommissionBands,Commission Rate,Exact or next smaller threshold
+Q26,75000,CommissionBands,Commission Rate,VLOOKUP approximate
+Q27,4.2,DeliveryWeightBands,Delivery Fee (PKR),Exact or next larger breakpoint
+Q28,ITM0307,ProductPriceHistory,Updated Price (PKR),Newest matching row is last for each SKU
+Q29,PO-LINE0010,OrderLines,Product + Quantity,Return all order lines
+Q30,*bluetooth*,ProductDescriptions,SKU,Wildcard product description
+Q31,ITM0315,ProductDescriptions,Product Name,Left lookup
+Q32,ITM0315,ProductDescriptions,Product Name,INDEX/MATCH left lookup
+Q33,STAFF106 / City,Employees,Selected field,Dynamic return column
+Q34,ITM9999,Products,Price (PKR),IFNA not-found handling
+Q35,ITM0322,Products,Price (PKR),Structured Table reference
+Q36,STAFF106,Employees,"Name, Department, Salary",Multi-column spill
+Q37,BUYER0512,CustomerContactHistory,Contact Name,Last matching record
+Q38,95000,SalaryBands,Grade,Approximate salary band
+Q39,Karachi / Audio,RegionalRevenue,Revenue,Two-way region/category
+Q40,STAFF106 / Salary (PKR),Employees,Selected field,INDEX/MATCH/MATCH

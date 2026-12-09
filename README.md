@@ -1,1 +1,282 @@
-# Excel Lookup Functions - 40 Practice Questions
+# Excel Lookup Functions -- 40 Practice Questions
+
+A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
+
+The project includes a synthetic CSV dataset collection and individual practice files. The first completed exercise demonstrates an exact-match employee department lookup using XLOOKUP.
+
+## Project Objectives
+
+- Practise exact-match lookups across employee, product, customer, order, supplier, invoice, student, delivery, and branch records.
+- Understand the difference between XLOOKUP, VLOOKUP, and INDEX + MATCH.
+- Use MATCH to identify relative row or column positions and INDEX to return values.
+- Perform two-way lookups using row and column headers.
+- Retrieve records using multiple criteria.
+- Apply approximate matching to commission, delivery-fee, and salary-grade bands.
+- Handle missing values, duplicate keys, wildcard searches, reverse searches, and multi-column results.
+- Build confidence with lookup formulas used in everyday data-analysis and reporting work.
+
+## Repository Structure
+
+```text
+excel_lookup_functions_40_practice_qs/
+│
+├── 1_beginner/
+│   └── 01_finding_employees_department.csv
+│
+├── dataset/
+│   ├── Branches.csv
+│   ├── CommissionBands.csv
+│   ├── CustomerContactHistory.csv
+│   ├── Customers.csv
+│   ├── Deliveries.csv
+│   ├── DeliveryWeightBands.csv
+│   ├── EmployeeMonthlySales.csv
+│   ├── Employees.csv
+│   ├── Exercise_Map.csv
+│   ├── Instructions.csv
+│   ├── Invoices.csv
+│   ├── MonthlySalesMatrix.csv
+│   ├── OrderLines.csv
+│   ├── Orders.csv
+│   ├── ProductDescriptions.csv
+│   ├── ProductPriceHistory.csv
+│   ├── Products.csv
+│   ├── README.txt
+│   ├── RegionalRevenue.csv
+│   ├── SalaryBands.csv
+│   ├── Sales.csv
+│   ├── Salespeople.csv
+│   ├── Students.csv
+│   ├── Suppliers.csv
+│   └── WarehouseStock.csv
+│
+└── README.md
+```
+
+## Dataset Overview
+
+All records are **synthetic and fictional**, created for learning and formula testing. The dataset is supplied as separate CSV files rather than a single multi-sheet Excel workbook. Import each CSV into Excel as a separate worksheet when practising formulas. The data files contain column headers in the first row and records below them.
+
+---
+
+---
+
+CSV file Contents Main lookup practice
+
+---
+
+`Employees.csv` Employee ID, name, Department, salary,
+department, salary, city and dynamic field city lookups
+
+`Products.csv` SKU, product name, Product price, name and
+category, price, stock category
+
+`WarehouseStock.csv` SKU, product, First matching stock
+warehouse, quantity quantity; duplicate keys
+
+`Customers.csv` Customer ID, name, Customer city and email
+email, city
+
+`Orders.csv` Order ID, customer ID, Order date and order date
+not-found handling
+
+`Sales.csv` Sale ID, date, Sales transaction
+salesperson ID, revenue reference data
+
+`Salespeople.csv` Employee ID and name Salesperson name lookup
+
+`Suppliers.csv` Supplier ID, company, Supplier contact contact
+person, phone details
+
+`Invoices.csv` Invoice number, client, Invoice amount amount
+
+`Students.csv` Student ID, student Student grade name, final
+grade
+
+`Deliveries.csv` Tracking number, Delivery status courier,
+status
+
+`Branches.csv` Branch code, branch Branch manager name,
+manager
+
+`MonthlySalesMatrix.csv` Employee IDs and MATCH position and
+Jul--Dec sales columns two-way lookup
+
+`EmployeeMonthlySales.csv` Employee ID, month, Two-criteria lookup sales
+
+`CommissionBands.csv` Minimum sales and Approximate match: next
+commission rate smaller threshold
+
+`DeliveryWeightBands.csv` Maximum weight and Exact or next larger
+delivery fee breakpoint
+
+`ProductPriceHistory.csv` Product ID, product Last matching price name,
+updated using reverse search price/date
+
+`OrderLines.csv` Order ID, product, Return all matching
+quantity order lines with FILTER
+
+`ProductDescriptions.csv` Description, SKU, Wildcard and left
+product, category, lookup price
+
+`SalaryBands.csv` Minimum salary and Approximate salary-band
+grade lookup
+
+`RegionalRevenue.csv` Region and category Two-way lookup revenue
+matrix
+
+`CustomerContactHistory.csv` Customer ID, contact Last matching contact
+name, updated date record
+
+`Exercise_Map.csv` Question number, lookup Navigation guide for
+input, source sheet and all 40 questions return field
+
+`Instructions.csv` Dataset usage notes and Getting started
+assumptions
+
+`1_beginner/01_finding_employees_department.csv` Employee ID, name, Source data for
+department, salary and Beginner Question 1 city
+
+---
+
+---
+
+## How to Use the Dataset
+
+1. Open the required CSV file in Excel, or import it into a worksheet in your practice workbook.
+2. Start with `dataset/Exercise_Map.csv` to identify the source file and lookup input for each question.
+3. Open the corresponding source CSV and inspect its column headers.
+4. Attempt the formula yourself before checking the worked formula in the practice guide.
+5. Test the formula with another lookup value to confirm that it works beyond the supplied example.
+6. For questions involving multiple conditions, approximate matching, or duplicate keys, read the relevant notes below.
+7. Save each completed exercise in the appropriate practice folder and record your formula and result.
+
+### Completed Exercise --- Beginner Question 1
+
+**Objective:** Find an employee's department using their Employee ID.
+
+**Source file:** `1_beginner/01_finding_employees_department.csv`
+
+**Dataset columns:** Employee ID, Name, Department, Salary (PKR), City.
+
+**Implementation:** The employee ID is entered in cell `G2`. The formula searches the Employee ID range and returns the corresponding Department.
+
+```excel
+=XLOOKUP(G2,A2:A71,C2:C71,"Not Found")
+```
+
+**Test case:** When `G2` contains `STAFF105`, the formula returns `Technology`. In the employee data, STAFF105 belongs to Laiba Baig and their department is Technology.
+
+The lookup range `A2:A71` and return range `C2:C71` both cover the 70 employee records, keeping the lookup and return positions aligned.
+
+## Exercise Coverage
+
+### Beginner --- Questions 1--20
+
+---
+
+---
+
+Questions Skills -----------------------------------
+----------------------------------- 1--4 Employee department, salary,
+product price, customer city
+
+5--8 Product name, missing-value message, salesperson, order date
+
+9--12 Duplicate SKU stock lookup, absolute references, student grade,
+supplier phone
+
+13--16 Lookup by name, invoice amount, MATCH position, INDEX by
+position
+
+17--20 Delivery status, product category, branch manager, customer
+email
+
+---
+
+---
+
+### Intermediate --- Questions 21--40
+
+---
+
+---
+
+Questions Skills -----------------------------------
+----------------------------------- 21--22 Two-way employee/month
+lookup with INDEX + MATCH and nested XLOOKUP
+
+23--24 Two-condition lookup with XLOOKUP and INDEX + MATCH
+
+25--27 Approximate commission and delivery-fee band lookups
+
+28--29 Reverse search for latest price and return all matching order
+lines
+
+30--32 Wildcard search and left lookup with XLOOKUP / INDEX + MATCH
+
+33--36 Dynamic return column, IFNA, structured references and
+multi-column return
+
+37--40 Last matching contact, salary band, two-way regional revenue and
+INDEX/MATCH/MATCH
+
+---
+
+---
+
+## Important Formula Notes
+
+### Exact matching
+
+Use exact matching for IDs, codes, invoice numbers, tracking numbers, and other unique keys.
+
+```excel
+=XLOOKUP(E2,A2:A100,C2:C100,"Not found")
+=VLOOKUP(E2,A2:C100,3,FALSE)
+=INDEX(C2:C100,MATCH(E2,A2:A100,0))
+```
+
+### Approximate matching
+
+- `XLOOKUP` match mode `-1`: exact match or next smaller item.
+- `XLOOKUP` match mode `1`: exact match or next larger item.
+- `VLOOKUP` with `TRUE`: approximate match; the first column must be sorted ascending.
+- `MATCH` with `1`: exact match or next smaller item; the lookup range must be sorted ascending.
+
+The `CommissionBands.csv` and `SalaryBands.csv` files contain ascending minimum thresholds. The `DeliveryWeightBands.csv` file contains ascending upper breakpoints for practising next-larger matching. For the delivery-fee exercise, use the next larger breakpoint as specified in the practice guide.
+
+### Duplicate keys
+
+- `WarehouseStock.csv` contains the same SKU in more than one warehouse. A normal XLOOKUP returns the first matching row.
+- `ProductPriceHistory.csv` has multiple price records for each product, ordered so that the latest record is last for that product. Use XLOOKUP search mode `-1` to retrieve the latest price.
+- `OrderLines.csv` contains multiple products per order. Use `FILTER` to return every matching line rather than expecting a single-result lookup.
+- `CustomerContactHistory.csv` has multiple contacts per customer. Use a last-match pattern to retrieve the most recent row.
+
+### Dynamic arrays
+
+Some exercises return multiple cells or rows. Ensure the destination cells are empty so the result can spill. If Excel displays `#SPILL!`, check for occupied cells in the spill range.
+
+### Excel compatibility
+
+- **XLOOKUP, FILTER, and dynamic-array examples:** Microsoft Excel 365 or Excel 2021+.
+- **VLOOKUP and INDEX + MATCH:** Supported in older Excel versions.
+- Some older Excel versions may require Ctrl + Shift + Enter for array-based multi-condition formulas.
+
+## Data Quality and Assumptions
+
+- IDs are stored consistently as text, for example `STAFF101`, `ITM0301`, and `BUYER0501`.
+- Lookup keys are intentionally repeated only in files where duplicate behaviour is part of the exercise.
+- Approximate-match threshold tables are ordered as required by their formulas.
+- Dates in the CSV files use ISO format (`YYYY-MM-DD`) and may be interpreted by Excel as dates when imported.
+- Currency values are expressed in Pakistani Rupees (PKR).
+- `Exercise_Map.csv` includes a sample lookup input for each question. Some inputs are deliberately missing to practise not-found handling.
+- The employee department exercise uses 70 employee records, from row 2 through row 71 in Excel after importing the CSV with its header row.
+
+---
+
+## Learning Outcome
+
+By completing all 40 exercises, you should be able to choose an appropriate lookup method, construct formulas confidently, troubleshoot common lookup errors, and apply lookup techniques to practical business datasets.
+
+**Recommended order:** Complete Beginner Questions 1--14 first, then Questions 15--20, followed by Intermediate Questions 21--24 and finally Questions 25--40.

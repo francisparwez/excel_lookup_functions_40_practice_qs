@@ -1,0 +1,8 @@
+﻿EXCEL LOOKUP FUNCTIONS — ALTERNATIVE DATASET 2,
+Purpose,"Second independent synthetic dataset for the same 40 XLOOKUP, VLOOKUP and INDEX + MATCH exercises."
+Use,Use this workbook as a fresh practice attempt after completing Dataset 1. Exercise_Map identifies lookup inputs and source sheets.
+Compatibility,XLOOKUP and FILTER require Microsoft Excel 365 or Excel 2021+. VLOOKUP and INDEX + MATCH work in older versions.
+Synthetic data,"All names, IDs, emails, businesses, dates and amounts are fictional."
+Duplicates,"WarehouseStock, ProductPriceHistory, OrderLines and CustomerContactHistory intentionally contain duplicate keys."
+Approximate matching,CommissionBands and SalaryBands are ascending minimum thresholds. DeliveryWeightBands contains ascending upper breakpoints.
+Dates and currency,Dates are Excel date values. Amounts are denominated in Pakistani Rupees (PKR).
