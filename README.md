@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first completed exercise demonstrates an exact-match employee department lookup using XLOOKUP.
+The project includes a synthetic CSV dataset collection and individual practice files. The first two completed exercises demonstrate an exact-match employee department lookup using XLOOKUP and an employee salary lookup using VLOOKUP.
 
 ## Project Objectives
 
@@ -21,7 +21,8 @@ The project includes a synthetic CSV dataset collection and individual practice 
 excel_lookup_functions_40_practice_qs/
 │
 ├── 1_beginner/
-│   └── 01_finding_employees_department.csv
+│   ├── 01_finding_employees_department.csv
+│   └── 02_find_an_employees_salary.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -168,6 +169,24 @@ department, salary and Beginner Question 1 city
 **Test case:** When `G2` contains `STAFF105`, the formula returns `Technology`. In the employee data, STAFF105 belongs to Laiba Baig and their department is Technology.
 
 The lookup range `A2:A71` and return range `C2:C71` both cover the 70 employee records, keeping the lookup and return positions aligned.
+
+### Completed Exercise --- Beginner Question 2
+
+**Objective:** Find an employee's salary using their Employee ID.
+
+**Source file:** `1_beginner/02_find_an_employees_salary.csv`
+
+**Dataset columns:** Employee ID, Name, Department, Salary (PKR), City. The practice file also contains a lookup input and result area in columns G and H.
+
+**Implementation:** The employee ID is entered in cell `G2`. VLOOKUP searches the Employee ID in the first column of `A2:E71` and returns the value from the fourth column, Salary (PKR). `FALSE` specifies an exact match.
+
+```excel
+=VLOOKUP(G2,A2:E71,4,FALSE)
+```
+
+**Test case:** The attached CSV currently shows `STAFF108` in `G2`, returning `74309` PKR in `H2`. The screenshot test using `STAFF105` returns `64748` PKR. Both results match the employee records in the dataset.
+
+The table array `A2:E71` includes all five employee columns and 70 employee records. Salary is the fourth column within this selected range, so the VLOOKUP column index is `4`.
 
 ## Exercise Coverage
 
