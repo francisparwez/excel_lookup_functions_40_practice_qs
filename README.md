@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first two completed exercises demonstrate an exact-match employee department lookup using XLOOKUP and an employee salary lookup using VLOOKUP.
+The project includes a synthetic CSV dataset collection and individual practice files. The first three completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, and a product price lookup using XLOOKUP.
 
 ## Project Objectives
 
@@ -22,7 +22,8 @@ excel_lookup_functions_40_practice_qs/
 │
 ├── 1_beginner/
 │   ├── 01_finding_employees_department.csv
-│   └── 02_find_an_employees_salary.csv
+│   ├── 02_find_an_employees_salary.csv
+│   └── 03_retrieve_product_price.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -138,6 +139,12 @@ assumptions
 `1_beginner/01_finding_employees_department.csv` Employee ID, name, Source data for
 department, salary and Beginner Question 1 city
 
+`1_beginner/02_find_an_employees_salary.csv` Employee records Source data and VLOOKUP
+plus salary lookup example implementation for Beginner Question 2
+
+`1_beginner/03_retrieve_product_price.csv` Product SKU, name, Source data and XLOOKUP
+category, price and stock implementation for Beginner Question 3
+
 ---
 
 ---
@@ -187,6 +194,24 @@ The lookup range `A2:A71` and return range `C2:C71` both cover the 70 employee r
 **Test case:** The attached CSV currently shows `STAFF108` in `G2`, returning `74309` PKR in `H2`. The screenshot test using `STAFF105` returns `64748` PKR. Both results match the employee records in the dataset.
 
 The table array `A2:E71` includes all five employee columns and 70 employee records. Salary is the fourth column within this selected range, so the VLOOKUP column index is `4`.
+
+### Completed Exercise --- Beginner Question 3
+
+**Objective:** Retrieve a product's unit price using its SKU.
+
+**Source file:** `1_beginner/03_retrieve_product_price.csv`
+
+**Dataset columns:** SKU, Product Name, Category, Price (PKR), Stock Quantity. The practice file also contains a lookup input and result area in columns G and H.
+
+**Implementation:** The product SKU is entered in cell `G2`. XLOOKUP searches the SKU range `A2:A121` and returns the corresponding unit price from `D2:D121`. The custom not-found message is `Code Not Found`.
+
+```excel
+=XLOOKUP(G2,A2:A121,D2:D121,"Code Not Found")
+```
+
+**Test case:** The attached CSV contains `ITM0318` in `G2`. The formula returns `4787` PKR in `H2`, matching the Products data for Wireless Charger 038.
+
+The lookup and return ranges each cover the 120 product records, from row 2 through row 121. The SKU is in column A and Price (PKR) is in column D.
 
 ## Exercise Coverage
 
