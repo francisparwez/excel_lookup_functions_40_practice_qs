@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first three completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, and a product price lookup using XLOOKUP.
+The project includes a synthetic CSV dataset collection and individual practice files. The first four completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, and a customer city lookup using INDEX + MATCH.
 
 ## Project Objectives
 
@@ -145,6 +145,9 @@ plus salary lookup example implementation for Beginner Question 2
 `1_beginner/03_retrieve_product_price.csv` Product SKU, name, Source data and XLOOKUP
 category, price and stock implementation for Beginner Question 3
 
+`1_beginner/04_find_a_customers_city.csv` Customer ID, name, Source data and INDEX + MATCH
+email, city implementation for Beginner Question 4
+
 ---
 
 ---
@@ -212,6 +215,24 @@ The table array `A2:E71` includes all five employee columns and 70 employee reco
 **Test case:** The attached CSV contains `ITM0318` in `G2`. The formula returns `4787` PKR in `H2`, matching the Products data for Wireless Charger 038.
 
 The lookup and return ranges each cover the 120 product records, from row 2 through row 121. The SKU is in column A and Price (PKR) is in column D.
+
+### Completed Exercise --- Beginner Question 4
+
+**Objective:** Find a customer's city using their Customer ID.
+
+**Source file:** `1_beginner/04_find_a_customers_city.csv`
+
+**Dataset columns:** Customer ID, Customer Name, Email, City. The practice file also contains a lookup input and result area in columns F and G.
+
+**Implementation:** The customer ID is entered in cell `F2`. `MATCH` searches the Customer ID range `A2:A141` using `0` for an exact match and returns the relative position. `INDEX` uses that position to return the corresponding city from `D2:D141`.
+
+```excel
+=INDEX(D2:D141,MATCH(F2,A2:A141,0))
+```
+
+**Test case:** The attached CSV contains `BUYER0501` in `F2`. The formula returns `Karachi` in `G2`, matching the customer record for Dua Farooq.
+
+The lookup and return ranges each cover the 140 customer records, from row 2 through row 141. Customer IDs are in column A and City is in column D.
 
 ## Exercise Coverage
 
