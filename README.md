@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first four completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, and a customer city lookup using INDEX + MATCH.
+The project includes a synthetic CSV dataset collection and individual practice files. The first five completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, and a product name lookup using VLOOKUP.
 
 ## Project Objectives
 
@@ -23,7 +23,9 @@ excel_lookup_functions_40_practice_qs/
 ├── 1_beginner/
 │   ├── 01_finding_employees_department.csv
 │   ├── 02_find_an_employees_salary.csv
-│   └── 03_retrieve_product_price.csv
+│   ├── 03_retrieve_product_price.csv
+│   ├── 04_find_a_customers_city.csv
+│   └── 05_look_up_a_product_name.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -148,6 +150,9 @@ category, price and stock implementation for Beginner Question 3
 `1_beginner/04_find_a_customers_city.csv` Customer ID, name, Source data and INDEX + MATCH
 email, city implementation for Beginner Question 4
 
+`1_beginner/05_look_up_a_product_name.csv` Product SKU, product Source data and VLOOKUP
+name, category, price and stock implementation for Beginner Question 5
+
 ---
 
 ---
@@ -233,6 +238,24 @@ The lookup and return ranges each cover the 120 product records, from row 2 thro
 **Test case:** The attached CSV contains `BUYER0501` in `F2`. The formula returns `Karachi` in `G2`, matching the customer record for Dua Farooq.
 
 The lookup and return ranges each cover the 140 customer records, from row 2 through row 141. Customer IDs are in column A and City is in column D.
+
+### Completed Exercise --- Beginner Question 5
+
+**Objective:** Look up a product's name using its SKU.
+
+**Source file:** `1_beginner/05_look_up_a_product_name.csv`
+
+**Dataset columns:** SKU, Product Name, Category, Price (PKR), Stock Quantity. The practice file also contains a lookup input and result area in columns G and H.
+
+**Implementation:** The product SKU is entered in cell `G2`. VLOOKUP searches for the SKU in the first column of `A2:E121` and returns the corresponding Product Name from the second column. `FALSE` specifies an exact match.
+
+```excel
+=VLOOKUP(G2,A2:E121,2,FALSE)
+```
+
+**Test case:** The attached CSV contains `ITM0305` in `G2`. The formula returns `Travel Mug 025` in `H2`, matching the product record for SKU ITM0305.
+
+The table array `A2:E121` includes all five product columns and 120 product records. Product Name is the second column within this selected range, so the VLOOKUP column index is `2`.
 
 ## Exercise Coverage
 
