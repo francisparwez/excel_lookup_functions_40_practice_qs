@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first five completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, and a product name lookup using VLOOKUP.
+The project includes a synthetic CSV dataset collection and individual practice files. The first six completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, and a missing-value message using IFNA with VLOOKUP.
 
 ## Project Objectives
 
@@ -25,7 +25,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 02_find_an_employees_salary.csv
 │   ├── 03_retrieve_product_price.csv
 │   ├── 04_find_a_customers_city.csv
-│   └── 05_look_up_a_product_name.csv
+│   ├── 05_look_up_a_product_name.csv
+│   └── 06_return_a_missing_value_message.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -256,6 +257,24 @@ The lookup and return ranges each cover the 140 customer records, from row 2 thr
 **Test case:** The attached CSV contains `ITM0305` in `G2`. The formula returns `Travel Mug 025` in `H2`, matching the product record for SKU ITM0305.
 
 The table array `A2:E121` includes all five product columns and 120 product records. Product Name is the second column within this selected range, so the VLOOKUP column index is `2`.
+
+### Completed Exercise --- Beginner Question 6
+
+**Objective:** Return a clear message when a product SKU cannot be found.
+
+**Source file:** `1_beginner/06_return_a_missing_value_message.csv`
+
+**Dataset columns:** SKU, Product Name, Category, Price (PKR), Stock Quantity. The practice file also contains lookup inputs in column `G` and product-name results in column `H`.
+
+**Implementation:** The lookup SKU is entered in cell `G2`. VLOOKUP searches for an exact SKU match in the first column of `A2:E121` and returns the Product Name from the second column. `IFNA` catches the `#N/A` result when the SKU is absent and displays `SKU Not Found` instead.
+
+```excel
+=IFNA(VLOOKUP(G2,A2:E121,2,FALSE),"SKU Not Found")
+```
+
+**Test case:** The supplied lookup examples include valid SKUs and return their matching product names. To verify the missing-value handling, enter a nonexistent SKU such as `ITM9999` in `G12` and copy the formula into `H12`. The expected result is `SKU Not Found`.
+
+The table array `A2:E121` contains 120 product records. Product Name is the second column in the selected range, and `FALSE` ensures an exact match. `IFNA` changes only the `#N/A` lookup error into the specified message.
 
 ## Exercise Coverage
 
