@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first six completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, and a missing-value message using IFNA with VLOOKUP.
+The project includes a synthetic CSV dataset collection and individual practice files. The first seven completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, and a salesperson name lookup using XLOOKUP with structured table references.
 
 ## Project Objectives
 
@@ -26,7 +26,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 03_retrieve_product_price.csv
 │   ├── 04_find_a_customers_city.csv
 │   ├── 05_look_up_a_product_name.csv
-│   └── 06_return_a_missing_value_message.csv
+│   ├── 06_return_a_missing_value_message.csv
+│   └── 07_find_a_salesperson.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -154,6 +155,12 @@ email, city implementation for Beginner Question 4
 `1_beginner/05_look_up_a_product_name.csv` Product SKU, product Source data and VLOOKUP
 name, category, price and stock implementation for Beginner Question 5
 
+`1_beginner/06_return_a_missing_value_message.csv` Product SKU and Source data and IFNA with
+product details VLOOKUP implementation for Beginner Question 6
+
+`1_beginner/07_find_a_salesperson.csv` Salesperson reference Source data and XLOOKUP
+IDs, names and lookup examples implementation for Beginner Question 7
+
 ---
 
 ---
@@ -276,6 +283,24 @@ The table array `A2:E121` includes all five product columns and 120 product reco
 
 The table array `A2:E121` contains 120 product records. Product Name is the second column in the selected range, and `FALSE` ensures an exact match. `IFNA` changes only the `#N/A` lookup error into the specified message.
 
+### Completed Exercise --- Beginner Question 7
+
+**Objective:** Retrieve a salesperson's name using their salesperson ID, matching the ID against a separate salesperson reference table.
+
+**Source file:** `1_beginner/07_find_a_salesperson.csv`
+
+**Dataset columns:** The practice CSV contains a salesperson reference list with `ID` and `Name` in columns A:B, plus lookup examples with salesperson IDs in column D and returned names in column E. The workbook screenshot also shows a `Salespeople` Excel table with `ID` and `Name` columns. The separate `Sales` query is connection-only in the shown workbook and is not included as a loaded sales transaction table in this practice CSV.
+
+**Implementation:** The lookup ID is entered in cell `D2`. XLOOKUP searches the `ID` column of the `Salespeople` table and returns the corresponding value from its `Name` column. If an ID is not found, the formula displays `Unknown salesperson`. Structured table references make the formula refer to the named table columns rather than fixed cell ranges.
+
+```excel
+=XLOOKUP(D2,Salespeople[ID],Salespeople[Name],"Unknown salesperson")
+```
+
+**Test case:** The supplied example contains `STAFF127` in `D2`. The formula returns `Eman Siddiqui` in `E2`, matching the salesperson reference data.
+
+The lookup and return arrays are the `ID` and `Name` columns of the `Salespeople` table. They contain 35 salesperson records in the supplied practice file. The sales transaction query should be loaded separately if the exercise is also used to enrich the full sales dataset with salesperson names.
+
 ## Exercise Coverage
 
 ### Beginner --- Questions 1--20
@@ -288,7 +313,7 @@ Questions Skills -----------------------------------
 ----------------------------------- 1--4 Employee department, salary,
 product price, customer city
 
-5--8 Product name, missing-value message, salesperson, order date
+5--8 Product name, missing-value message, salesperson name, order date
 
 9--12 Duplicate SKU stock lookup, absolute references, student grade,
 supplier phone
