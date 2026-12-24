@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first seven completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, and a salesperson name lookup using XLOOKUP with structured table references.
+The project includes a synthetic CSV dataset collection and individual practice files. The first eight completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, and an order date lookup using INDEX + MATCH.
 
 ## Project Objectives
 
@@ -27,7 +27,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 04_find_a_customers_city.csv
 │   ├── 05_look_up_a_product_name.csv
 │   ├── 06_return_a_missing_value_message.csv
-│   └── 07_find_a_salesperson.csv
+│   ├── 07_find_a_salesperson.csv
+│   └── 08_retrieve_an_order_date.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -160,6 +161,9 @@ product details VLOOKUP implementation for Beginner Question 6
 
 `1_beginner/07_find_a_salesperson.csv` Salesperson reference Source data and XLOOKUP
 IDs, names and lookup examples implementation for Beginner Question 7
+
+`1_beginner/08_retrieve_an_order_date.csv` Order ID, customer ID, Source data and INDEX + MATCH
+order date and lookup example implementation for Beginner Question 8
 
 ---
 
@@ -300,6 +304,24 @@ The table array `A2:E121` contains 120 product records. Product Name is the seco
 **Test case:** The supplied example contains `STAFF127` in `D2`. The formula returns `Eman Siddiqui` in `E2`, matching the salesperson reference data.
 
 The lookup and return arrays are the `ID` and `Name` columns of the `Salespeople` table. They contain 35 salesperson records in the supplied practice file. The sales transaction query should be loaded separately if the exercise is also used to enrich the full sales dataset with salesperson names.
+
+### Completed Exercise --- Beginner Question 8
+
+**Objective:** Retrieve an order date using its Order ID.
+
+**Source file:** `1_beginner/08_retrieve_an_order_date.csv`
+
+**Dataset columns:** Order ID, Customer ID, and Order Date. The practice file also contains a lookup input in cell `E3` and the returned date in cell `F3`.
+
+**Implementation:** The order ID is entered in cell `E3`. `MATCH` searches the Order ID range `A2:A321` using `0` for an exact match and returns the relative row position. `INDEX` uses that position to return the corresponding Order Date from `C2:C321`.
+
+```excel
+=INDEX(C2:C321,MATCH(E3,A2:A321,0))
+```
+
+**Test case:** The supplied example contains `PO-07010` in `E3`. The formula returns `2026-03-10T00:00:00` in `F3`, corresponding to 10 March 2026 in the Orders data.
+
+The lookup and return ranges each cover the 320 order records, from row 2 through row 321. Order IDs are in column A and Order Dates are in column C. The returned value may display with a time component (`T00:00:00`) because the CSV stores the dates in ISO datetime format; apply an Excel date format if a date-only display is preferred.
 
 ## Exercise Coverage
 
