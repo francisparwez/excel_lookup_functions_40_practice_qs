@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first eight completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, and an order date lookup using INDEX + MATCH.
+The project includes a synthetic CSV dataset collection and individual practice files. The first nine completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, and a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses.
 
 ## Project Objectives
 
@@ -28,7 +28,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 05_look_up_a_product_name.csv
 │   ├── 06_return_a_missing_value_message.csv
 │   ├── 07_find_a_salesperson.csv
-│   └── 08_retrieve_an_order_date.csv
+│   ├── 08_retrieve_an_order_date.csv
+│   └── 09_find_stock_quantity.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -78,8 +79,7 @@ department, salary, city and dynamic field city lookups
 `Products.csv` SKU, product name, Product price, name and
 category, price, stock category
 
-`WarehouseStock.csv` SKU, product, First matching stock
-warehouse, quantity quantity; duplicate keys
+`WarehouseStock.csv` SKU, product, First matching stock quantity with XLOOKUP; total quantity across warehouses with SUMIF; duplicate keys
 
 `Customers.csv` Customer ID, name, Customer city and email
 email, city
@@ -164,6 +164,9 @@ IDs, names and lookup examples implementation for Beginner Question 7
 
 `1_beginner/08_retrieve_an_order_date.csv` Order ID, customer ID, Source data and INDEX + MATCH
 order date and lookup example implementation for Beginner Question 8
+
+`1_beginner/09_find_stock_quantity.csv` SKU, product, warehouse, Source data and XLOOKUP / SUMIF
+quantity, lookup SKU, first matching quantity and total stock implementation for Beginner Question 9
 
 ---
 
@@ -323,6 +326,25 @@ The lookup and return arrays are the `ID` and `Name` columns of the `Salespeople
 
 The lookup and return ranges each cover the 320 order records, from row 2 through row 321. Order IDs are in column A and Order Dates are in column C. The returned value may display with a time component (`T00:00:00`) because the CSV stores the dates in ISO datetime format; apply an Excel date format if a date-only display is preferred.
 
+### Completed Exercise --- Beginner Question 9
+
+**Objective:** Find a product's stock quantity and calculate its total stock across all warehouses using its SKU.
+
+**Source file:** `1_beginner/09_find_stock_quantity.csv`
+
+**Dataset columns:** SKU, Product, Warehouse, and Quantity. The practice file also contains a lookup SKU in cell `F2`, the first matching quantity in `G2`, and the total quantity in `H2`.
+
+**Implementation:** The SKU is entered in cell `F2`. XLOOKUP searches the SKU range `A2:A361` and returns the first matching quantity from `D2:D361`. Because each SKU appears once per warehouse, XLOOKUP returns only the first matching warehouse record. SUMIF adds the quantities for every row matching the SKU to calculate total stock across all warehouses.
+
+```excel
+=XLOOKUP(F2,A2:A361,D2:D361,"SKU not found")
+=SUMIF(A2:A361,F2,D2:D361)
+```
+
+**Test case:** The supplied example contains `ITM0307` in `F2`. XLOOKUP returns `117`, the quantity at Karachi DC, while SUMIF returns `444`, the combined quantity across Karachi DC (117), Lahore DC (148), and Islamabad DC (179).
+
+The source data contains 360 warehouse-stock records, from row 2 through row 361, covering 120 SKUs across three warehouses. The SKU is in column A and Quantity is in column D. Use XLOOKUP when the first matching warehouse quantity is required, and SUMIF when the total quantity across all warehouses is required.
+
 ## Exercise Coverage
 
 ### Beginner --- Questions 1--20
@@ -402,7 +424,7 @@ The `CommissionBands.csv` and `SalaryBands.csv` files contain ascending minimum 
 
 ### Duplicate keys
 
-- `WarehouseStock.csv` contains the same SKU in more than one warehouse. A normal XLOOKUP returns the first matching row.
+- `WarehouseStock.csv` contains the same SKU in more than one warehouse. A normal XLOOKUP returns the first matching row; use `SUMIF` to add all matching warehouse quantities.
 - `ProductPriceHistory.csv` has multiple price records for each product, ordered so that the latest record is last for that product. Use XLOOKUP search mode `-1` to retrieve the latest price.
 - `OrderLines.csv` contains multiple products per order. Use `FILTER` to return every matching line rather than expecting a single-result lookup.
 - `CustomerContactHistory.csv` has multiple contacts per customer. Use a last-match pattern to retrieve the most recent row.
