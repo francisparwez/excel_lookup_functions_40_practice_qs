@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first nine completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, and a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses.
+The project includes a synthetic CSV dataset collection and individual practice files. The first ten completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, and a product price lookup using VLOOKUP with an absolute table reference.
 
 ## Project Objectives
 
@@ -29,7 +29,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 06_return_a_missing_value_message.csv
 │   ├── 07_find_a_salesperson.csv
 │   ├── 08_retrieve_an_order_date.csv
-│   └── 09_find_stock_quantity.csv
+│   ├── 09_find_stock_quantity.csv
+│   └── 10_use_an_absolute_reference.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -167,6 +168,9 @@ order date and lookup example implementation for Beginner Question 8
 
 `1_beginner/09_find_stock_quantity.csv` SKU, product, warehouse, Source data and XLOOKUP / SUMIF
 quantity, lookup SKU, first matching quantity and total stock implementation for Beginner Question 9
+
+`1_beginner/10_use_an_absolute_reference.csv` Product SKU, name, price, Source data and VLOOKUP
+stock quantity and lookup input implementation with an absolute table reference for Beginner Question 10
 
 ---
 
@@ -344,6 +348,24 @@ The lookup and return ranges each cover the 320 order records, from row 2 throug
 **Test case:** The supplied example contains `ITM0307` in `F2`. XLOOKUP returns `117`, the quantity at Karachi DC, while SUMIF returns `444`, the combined quantity across Karachi DC (117), Lahore DC (148), and Islamabad DC (179).
 
 The source data contains 360 warehouse-stock records, from row 2 through row 361, covering 120 SKUs across three warehouses. The SKU is in column A and Quantity is in column D. Use XLOOKUP when the first matching warehouse quantity is required, and SUMIF when the total quantity across all warehouses is required.
+
+### Completed Exercise --- Beginner Question 10
+
+**Objective:** Retrieve a product's price using its SKU while keeping the lookup table fixed when the formula is copied to other rows.
+
+**Source file:** `1_beginner/10_use_an_absolute_reference.csv`
+
+**Dataset columns:** SKU, Product Name, Price (PKR), and Stock Quantity. The practice file also contains a lookup SKU in cell `F2` and the returned price in cell `G2`.
+
+**Implementation:** The product SKU is entered in cell `F2`. VLOOKUP searches the SKU in the first column of the fixed table range `$A$2:$C$121` and returns the price from the third column. `FALSE` specifies an exact match. The dollar signs make the table range absolute, so it does not shift when the formula is copied down; the lookup cell `F2` remains relative.
+
+```excel
+=VLOOKUP(F2,$A$2:$C$121,3,FALSE)
+```
+
+**Test case:** The supplied example contains `ITM0311` in `F2`. The formula returns `3310` PKR in `G2`, matching the product record for Bluetooth Speaker 031.
+
+The table array `$A$2:$C$121` covers all 120 product records and remains fixed when copied. Price (PKR) is the third column within the selected range, so the VLOOKUP column index is `3`.
 
 ## Exercise Coverage
 
