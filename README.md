@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first ten completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, and a product price lookup using VLOOKUP with an absolute table reference.
+The project includes a synthetic CSV dataset collection and individual practice files. The first eleven completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, a product price lookup using VLOOKUP with an absolute table reference, and a student grade lookup using XLOOKUP.
 
 ## Project Objectives
 
@@ -30,7 +30,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 07_find_a_salesperson.csv
 │   ├── 08_retrieve_an_order_date.csv
 │   ├── 09_find_stock_quantity.csv
-│   └── 10_use_an_absolute_reference.csv
+│   ├── 10_use_an_absolute_reference.csv
+│   └── 11_look_up_a_student-s_grade.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -171,6 +172,9 @@ quantity, lookup SKU, first matching quantity and total stock implementation for
 
 `1_beginner/10_use_an_absolute_reference.csv` Product SKU, name, price, Source data and VLOOKUP
 stock quantity and lookup input implementation with an absolute table reference for Beginner Question 10
+
+`1_beginner/11_look_up_a_student-s_grade.csv` Student ID, student name,
+final grade and lookup input Source data and XLOOKUP implementation for Beginner Question 11
 
 ---
 
@@ -366,6 +370,24 @@ The source data contains 360 warehouse-stock records, from row 2 through row 361
 **Test case:** The supplied example contains `ITM0311` in `F2`. The formula returns `3310` PKR in `G2`, matching the product record for Bluetooth Speaker 031.
 
 The table array `$A$2:$C$121` covers all 120 product records and remains fixed when copied. Price (PKR) is the third column within the selected range, so the VLOOKUP column index is `3`.
+
+### Completed Exercise --- Beginner Question 11
+
+**Objective:** Find a student's final grade using their Student ID.
+
+**Source file:** `1_beginner/11_look_up_a_student-s_grade.csv`
+
+**Dataset columns:** Student ID, Student Name, and Final Grade. The practice file also contains a lookup Student ID in cell `E2` and the returned grade in cell `F2`.
+
+**Implementation:** The Student ID is entered in cell `E2`. XLOOKUP searches the Student ID range `A2:A91` and returns the corresponding Final Grade from `C2:C91`. If the ID is not found, the formula displays `Student Not Found`.
+
+```excel
+=XLOOKUP(E2,A2:A91,C2:C91,"Student Not Found")
+```
+
+**Test case:** The supplied example contains `LEARN0313` in `E2`. The formula returns `A` in `F2`, matching Arham Hashmi's student record.
+
+The lookup and return ranges each cover the 90 student records, from row 2 through row 91. Student IDs are in column A and Final Grades are in column C.
 
 ## Exercise Coverage
 
