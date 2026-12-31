@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first eleven completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, a product price lookup using VLOOKUP with an absolute table reference, and a student grade lookup using XLOOKUP.
+The project includes a synthetic CSV dataset collection and individual practice files. The first twelve completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, a product price lookup using VLOOKUP with an absolute table reference, a student grade lookup using XLOOKUP, and a supplier phone lookup using INDEX + MATCH.
 
 ## Project Objectives
 
@@ -31,7 +31,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 08_retrieve_an_order_date.csv
 │   ├── 09_find_stock_quantity.csv
 │   ├── 10_use_an_absolute_reference.csv
-│   └── 11_look_up_a_student-s_grade.csv
+│   ├── 11_look_up_a_student-s_grade.csv
+│   └── 12_find_a_supplier_contact.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -388,6 +389,24 @@ The table array `$A$2:$C$121` covers all 120 product records and remains fixed w
 **Test case:** The supplied example contains `LEARN0313` in `E2`. The formula returns `A` in `F2`, matching Arham Hashmi's student record.
 
 The lookup and return ranges each cover the 90 student records, from row 2 through row 91. Student IDs are in column A and Final Grades are in column C.
+
+### Completed Exercise --- Beginner Question 12
+
+**Objective:** Find a supplier's phone number using their Supplier ID.
+
+**Source file:** `1_beginner/12_find_a_supplier_contact.csv`
+
+**Dataset columns:** Supplier ID, Company, Contact Person, and Phone. The practice file also contains a lookup Supplier ID in cell `F2` and the returned phone value in cell `G2`.
+
+**Implementation:** The Supplier ID is entered in cell `F2`. `MATCH` searches the Supplier ID range `A2:A76` using `0` for an exact match and returns its relative position. `INDEX` uses that position to return the corresponding Phone value from `D2:D76`.
+
+```excel
+=INDEX(D2:D76,MATCH(F2,A2:A76,0))
+```
+
+**Test case:** The supplied example contains `VEND210` in `F2`. The formula returns `-2000238` in `G2`, matching the value stored for VEND210 in the source CSV.
+
+The lookup and return ranges each cover the 75 supplier records, from row 2 through row 76. Supplier IDs are in column A and Phone values are in column D. The phone values in the supplied CSV are inconsistent, but this exercise focuses on verifying the lookup formula.
 
 ## Exercise Coverage
 
