@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first twelve completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, a product price lookup using VLOOKUP with an absolute table reference, a student grade lookup using XLOOKUP, and a supplier phone lookup using INDEX + MATCH.
+The project includes a synthetic CSV dataset collection and individual practice files. The first thirteen completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, a product price lookup using VLOOKUP with an absolute table reference, a student grade lookup using XLOOKUP, a supplier phone lookup using INDEX + MATCH, and an employee department lookup by name using XLOOKUP.
 
 ## Project Objectives
 
@@ -32,7 +32,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 09_find_stock_quantity.csv
 │   ├── 10_use_an_absolute_reference.csv
 │   ├── 11_look_up_a_student-s_grade.csv
-│   └── 12_find_a_supplier_contact.csv
+│   ├── 12_find_a_supplier_contact.csv
+│   └── 13_return_a_department_using_a_name.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -176,6 +177,12 @@ stock quantity and lookup input implementation with an absolute table reference 
 
 `1_beginner/11_look_up_a_student-s_grade.csv` Student ID, student name,
 final grade and lookup input Source data and XLOOKUP implementation for Beginner Question 11
+
+`1_beginner/12_find_a_supplier_contact.csv` Supplier ID, company, contact
+person, phone and lookup input Source data and INDEX + MATCH implementation for Beginner Question 12
+
+`1_beginner/13_return_a_department_using_a_name.csv` Employee ID, name,
+department, salary, city and lookup input Source data and XLOOKUP implementation for Beginner Question 13
 
 ---
 
@@ -407,6 +414,24 @@ The lookup and return ranges each cover the 90 student records, from row 2 throu
 **Test case:** The supplied example contains `VEND210` in `F2`. The formula returns `-2000238` in `G2`, matching the value stored for VEND210 in the source CSV.
 
 The lookup and return ranges each cover the 75 supplier records, from row 2 through row 76. Supplier IDs are in column A and Phone values are in column D. The phone values in the supplied CSV are inconsistent, but this exercise focuses on verifying the lookup formula.
+
+### Completed Exercise --- Beginner Question 13
+
+**Objective:** Find an employee's department using their name.
+
+**Source file:** `1_beginner/13_return_a_department_using_a_name.csv`
+
+**Dataset columns:** Employee ID, Name, Department, Salary (PKR), and City. The practice file also contains a lookup employee name in cell `G2` and the returned department in cell `H2`.
+
+**Implementation:** The employee name is entered in cell `G2`. XLOOKUP searches the Name range `B2:B71` and returns the corresponding Department from `C2:C71`. If the name is not found, the formula displays `Name Not Found`.
+
+```excel
+=XLOOKUP(G2,B2:B71,C2:C71,"Name Not Found")
+```
+
+**Test case:** The supplied example contains `Sameer Baig` in `G2`. The formula returns `Business Development` in `H2`, matching the first occurrence of that name in the employee data.
+
+The lookup and return ranges each cover the 70 employee records, from row 2 through row 71. Because employee names are not unique in the dataset, XLOOKUP returns the department associated with the first matching name.
 
 ## Exercise Coverage
 
