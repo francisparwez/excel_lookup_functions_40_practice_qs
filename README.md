@@ -2,7 +2,7 @@
 
 A practical Excel portfolio project covering **XLOOKUP, VLOOKUP, INDEX, and MATCH** through 40 real-world business scenarios: **20 beginner** and **20 intermediate** exercises.
 
-The project includes a synthetic CSV dataset collection and individual practice files. The first thirteen completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, a product price lookup using VLOOKUP with an absolute table reference, a student grade lookup using XLOOKUP, a supplier phone lookup using INDEX + MATCH, and an employee department lookup by name using XLOOKUP.
+The project includes a synthetic CSV dataset collection and individual practice files. The first fourteen completed exercises demonstrate an exact-match employee department lookup using XLOOKUP, an employee salary lookup using VLOOKUP, a product price lookup using XLOOKUP, a customer city lookup using INDEX + MATCH, a product name lookup using VLOOKUP, a missing-value message using IFNA with VLOOKUP, a salesperson name lookup using XLOOKUP with structured table references, an order date lookup using INDEX + MATCH, a warehouse stock lookup using XLOOKUP with SUMIF to calculate total stock across warehouses, a product price lookup using VLOOKUP with an absolute table reference, a student grade lookup using XLOOKUP, a supplier phone lookup using INDEX + MATCH, an employee department lookup by name using XLOOKUP, and an invoice amount lookup using VLOOKUP with exact matching.
 
 ## Project Objectives
 
@@ -33,7 +33,8 @@ excel_lookup_functions_40_practice_qs/
 │   ├── 10_use_an_absolute_reference.csv
 │   ├── 11_look_up_a_student-s_grade.csv
 │   ├── 12_find_a_supplier_contact.csv
-│   └── 13_return_a_department_using_a_name.csv
+│   ├── 13_return_a_department_using_a_name.csv
+│   └── 14_find_an_invoice_amount.csv
 │
 ├── dataset/
 │   ├── Branches.csv
@@ -99,7 +100,7 @@ salesperson ID, revenue reference data
 `Suppliers.csv` Supplier ID, company, Supplier contact contact
 person, phone details
 
-`Invoices.csv` Invoice number, client, Invoice amount amount
+`Invoices.csv` Invoice number, client, Invoice amount lookup reference data
 
 `Students.csv` Student ID, student Student grade name, final
 grade
@@ -183,6 +184,9 @@ person, phone and lookup input Source data and INDEX + MATCH implementation for 
 
 `1_beginner/13_return_a_department_using_a_name.csv` Employee ID, name,
 department, salary, city and lookup input Source data and XLOOKUP implementation for Beginner Question 13
+
+`1_beginner/14_find_an_invoice_amount.csv` Invoice number, client, amount
+and lookup input Source data and VLOOKUP implementation for Beginner Question 14
 
 ---
 
@@ -432,6 +436,24 @@ The lookup and return ranges each cover the 75 supplier records, from row 2 thro
 **Test case:** The supplied example contains `Sameer Baig` in `G2`. The formula returns `Business Development` in `H2`, matching the first occurrence of that name in the employee data.
 
 The lookup and return ranges each cover the 70 employee records, from row 2 through row 71. Because employee names are not unique in the dataset, XLOOKUP returns the department associated with the first matching name.
+
+### Completed Exercise --- Beginner Question 14
+
+**Objective:** Find an invoice amount using its invoice number.
+
+**Source file:** `1_beginner/14_find_an_invoice_amount.csv`
+
+**Dataset columns:** Invoice Number, Client, and Amount (PKR). The practice file also contains a lookup invoice number in cell `E2` and the returned amount in cell `F2`.
+
+**Implementation:** The invoice number is entered in cell `E2`. VLOOKUP searches for an exact invoice-number match in the first column of `A2:C351` and returns the invoice amount from the third column. `FALSE` specifies an exact match.
+
+```excel
+=VLOOKUP(E2,A2:C351,3,FALSE)
+```
+
+**Test case:** The supplied example contains `BILL-04023` in `E2`. The formula returns `PKR 78,482.00` in `F2`, matching the invoice record for Business Client 23.
+
+The table array `A2:C351` covers the 350 invoice records. Invoice Number is the first column and Amount (PKR) is the third column in the selected range. Exact matching is appropriate because invoice numbers are identifiers.
 
 ## Exercise Coverage
 
